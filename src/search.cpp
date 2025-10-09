@@ -557,8 +557,12 @@ Value Worker::search(
         // Put hash into repetition table. TODO: encapsulate this and any other future adjustment to do "on move" into a proper function
         repetition_info.push(pos_after.get_hash_key(), pos_after.is_reversible(m));
 
+        if (extension == 0 && pos_after.is_in_check()) {
+            extension = 1;
+        }
+
         // Get search value
-        Depth new_depth = depth - 1 + pos_after.is_in_check() + extension;
+        Depth new_depth = depth - 1 + extension;
         Value value;
         if (depth >= 3 && moves_played >= 2 + 2 * PV_NODE) {
             i32 reduction = static_cast<i32>(
