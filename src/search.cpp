@@ -564,7 +564,7 @@ Value Worker::search(
         // Get search value
         Depth new_depth = depth - 1 + extension;
         Value value;
-        if (depth >= 3 && moves_played >= 2 + 2 * PV_NODE) {
+        if (depth >= 3 && moves_played >= 2 + 2 * ROOT_NODE) {
             i32 reduction;
             if (quiet)
                 reduction = static_cast<i32>(std::round(1024 * (0.77 + std::log(depth) * std::log(moves_played) / 2.36)));
